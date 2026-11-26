@@ -34,3 +34,7 @@ I was wrong before. `java Hello` runs the compiled `.class` file. But `java Hell
 *   **What:** `The public type Hello must be defined in its own file`
 *   **Rule:** The name of the public class must match the file name exactly.
 *   **Fix:** Rename the file from `hello.java` to `Hello.java`.
+
+## Lesson 0.3 Challenge
+**How many lines will print, and why?**
+3 lines will print because I have exactly 3 active `System.out.println` statements. The 4th line is ignored by Java because it has `//` in front of it.
