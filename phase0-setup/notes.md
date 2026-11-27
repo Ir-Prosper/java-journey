@@ -79,3 +79,51 @@ An `int` stores whole numbers (without quotes), while a `String` stores text (in
 **3. Write 2 naming rules for variables.**
 1. You must use letters, numbers, and underscores, and it must start with a letter.
 2. You cannot use a Java keyword (like `class` or `public`) as a variable name.
+
+## Lesson 1.2 Part A: Prediction
+**My Prediction:**
+I predict it will print the price (12.35), the stock status (true), the new price (99.9), and the new stock status (false).
+**Actual Output:**
+Price: 12.35
+In stock: true
+Price: 99.9
+In stock: false
+*Observation:* The output matched. Java prints 99.9, not 99.90, because it drops the trailing zero.
+
+## Lesson 1.2 Part B: Choosing the Type
+*   **25:** `int`. Reason: It is a whole number without a decimal point.
+*   **3.14:** `double`. Reason: It has a decimal point.
+*   **"Kyangwali":** `String`. Reason: It is text inside double quotes.
+*   **false:** `boolean`. Reason: It is a true/false value written without quotes.
+*   **100.50:** `double`. Reason: It is a decimal number.
+
+## Lesson 1.2 Part C: Breaking Code and Errors
+
+**Error 1: `int quantity = 2.5;`**
+*   **Where:** Line 13.
+*   **What:** `incompatible types: possible lossy conversion from double to int`
+*   **Rule:** An `int` cannot hold decimals. Java refuses to cut off the `.5` because you would lose data.
+*   **Fix:** Change `int` to `double`.
+
+**Error 2: `boolean isOpen = "true";`**
+*   **Where:** Line 14.
+*   **What:** `incompatible types: String cannot be converted to boolean`
+*   **Rule:** `boolean` values are `true` or `false` without quotes. Quotes make it a `String`.
+*   **Fix:** Remove the quotes so it is `boolean isOpen = true;`.
+
+**Error 3: `double price = 19,99;`**
+*   **Where:** Line 15.
+*   **What:** <identifier> expected.
+*   **Rule:** In Java, you must use a **dot** for decimals, not a comma.
+*   **Fix:** Change the comma to a dot: `double price = 19.99;`.
+
+## Lesson 1.2 Written Questions
+
+**1. What is a double, and when do we use it instead of int?**
+A `double` is a data type that stores decimal numbers (like 19.99). We use it instead of `int` when our data has a fractional part, like money or measurements.
+
+**2. What values can a boolean have?**
+A boolean can only have two values: `true` or `false` (written in lowercase, without quotes).
+
+**3. Why can an int not hold 2.5?**
+Because an `int` is designed only for whole numbers. If Java tried to put 2.5 into an `int`, it would have to drop the `.5`, losing data (which is called a lossy conversion).
