@@ -38,3 +38,44 @@ I was wrong before. `java Hello` runs the compiled `.class` file. But `java Hell
 ## Lesson 0.3 Challenge
 **How many lines will print, and why?**
 3 lines will print because I have exactly 3 active `System.out.println` statements. The 4th line is ignored by Java because it has `//` in front of it.
+
+## Lesson 1.1 Part A & B: Predictions and Observations
+
+**My Prediction:**
+I predicted it would print my name, my age, and then the new age after reassignment. 
+
+**Actual Output:**
+Prosper
+Age: 34
+Next year: 35
+I am now 35
+In a few years, I will be 40
+
+**My Observation (Corrected):**
+My prediction was correct! I also noticed that running `java Example` gave an error. The reason was that VS Code automatically added the line `package lesson03;` to my file. Because of this, Java named the class `lesson03.Example`, so it failed when I typed `java Example`. I deleted the package line, recompiled, and now it runs perfectly.
+
+## Lesson 1.1 Part C: Breaking Code and Errors
+
+**Error 1: `int age = "34";`**
+*   **Where:** Line 6.
+*   **What:** `incompatible types: String cannot be converted to int`
+*   **Rule:** An `int` variable can only hold whole numbers without quotes. Double quotes `" "` make it a String.
+*   **Fix:** I removed the quotes so it was `int age = 34;`.
+
+**Error 2: `String class = "Prosper";`**
+*   **Where:** Line 5.
+*   **What:** The first error is `not a statement` (line 5). 
+*   **Rule:** **Read the first error first**. Other errors are often just consequences of the first one. Fix the first one, then compile again.
+*   **Fix:** `class` is a keyword in Java. I renamed the variable to `firstName` so it is no longer a keyword.
+
+## Lesson 1.1 Written Questions
+
+**1. What is a variable?**
+A variable is a named box in the computer's memory that stores one value.
+
+**2. What is the difference between int and String?**
+An `int` stores whole numbers (without quotes), while a `String` stores text (inside double quotes).
+
+**3. Write 2 naming rules for variables.**
+1. You must use letters, numbers, and underscores, and it must start with a letter.
+2. You cannot use a Java keyword (like `class` or `public`) as a variable name.
