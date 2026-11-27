@@ -127,3 +127,51 @@ A boolean can only have two values: `true` or `false` (written in lowercase, wit
 
 **3. Why can an int not hold 2.5?**
 Because an `int` is designed only for whole numbers. If Java tried to put 2.5 into an `int`, it would have to drop the `.5`, losing data (which is called a lossy conversion).
+
+## Lesson 1.3 Part A: Prediction & Output
+
+**My Prediction:**
+I predict it will print: 
+Each gets: 3
+Left over: 2
+Average: 15.0
+Sum: 23
+Sum: 5
+
+**Actual Output:**
+(It matched exactly).
+
+## Lesson 1.3 Part B: Predictions and Results
+
+1. **`10 + 2 * 3`**
+   *   **Prediction:** 16 (Reason: `*` happens before `+`, so 2*3=6, then 10+6=16).
+   *   **Result:** 16.
+2. **`(10 + 2) * 3`**
+   *   **Prediction:** 36 (Reason: Parentheses first, so 12 * 3 = 36).
+   *   **Result:** 36.
+3. **`9 / 2`**
+   *   **Prediction:** 4 (Reason: Both are `int`, so the decimal is cut off).
+   *   **Result:** 4.
+4. **`9 % 2`**
+   *   **Prediction:** 1 (Reason: 2 goes into 9 four times, remainder is 1).
+   *   **Result:** 1.
+5. **`9 / 2.0`**
+   *   **Prediction:** 4.5 (Reason: 2.0 is a `double`, so the result becomes a `double`).
+   *   **Result:** 4.5.
+
+## Lesson 1.3 Part C: Breaking Code
+
+**Error 1: `int result = 9 / 2.0;`**
+*   **Where:** Line 12.
+*   **What:** `incompatible types: possible lossy conversion from double to int`
+*   **Rule:** `9 / 2.0` produces a `double` (4.5). You cannot store a `double` inside an `int` because you would lose the `.5`.
+*   **Fix:** Change `int result` to `double result`.
+
+**Error 2: `System.out.println(5 / 0);`**
+*   **Where:** Calc.java:13.
+*   **What:** `Exception in thread "main" java.lang.ArithmeticException: / by zero`
+*   **Rule:** This is a **Runtime error**. You cannot divide a number by zero in mathematics, so Java crashes while the program is running. I noticed it printed the first 5 lines, then crashed at line 13.
+*   **Fix:** Make sure the denominator is never zero.
+
+## Lesson 1.3 Challenge: Logic Error
+When I first ran `Receipt.java`, the change was `-23.0`. This was a **logic error** because the program compiled and ran perfectly, but the math was backwards. I found it by reading the output with my own brain and realizing a customer cannot have negative change. I fixed it by changing the formula to `payment - total`.
